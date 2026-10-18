@@ -13,8 +13,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
@@ -241,7 +239,6 @@ public class StormVortexSkill extends KingSkill {
             }
             for (LivingEntity e : KingCombat.enemies(level, this.land.add(0, 0.8, 0), BLAST + 0.4)) {
                 KingCombat.strike(this.owner, e, this.damage);
-                e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 0), this.owner);
             }
             return true;
         }

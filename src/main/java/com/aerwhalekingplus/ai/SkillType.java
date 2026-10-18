@@ -1,6 +1,5 @@
 package com.aerwhalekingplus.ai;
 
-import com.aerwhalekingplus.ai.skill.BreachChargeSkill;
 import com.aerwhalekingplus.ai.skill.CloudTorrentSkill;
 import com.aerwhalekingplus.ai.skill.FogAmbushSkill;
 import com.aerwhalekingplus.ai.skill.GeyserSkill;
@@ -15,7 +14,6 @@ import java.util.function.Function;
 public enum SkillType {
     WHALE_SONG(KingConfig.WHALE_SONG, WhaleSongSkill::new),
     CLOUD_TORRENT(KingConfig.CLOUD_TORRENT, CloudTorrentSkill::new),
-    BREACH_CHARGE(KingConfig.BREACH_CHARGE, BreachChargeSkill::new),
     GEYSER(KingConfig.GEYSER, GeyserSkill::new),
     STORM_VORTEX(KingConfig.STORM_VORTEX, StormVortexSkill::new),
     FOG_AMBUSH(KingConfig.FOG_AMBUSH, FogAmbushSkill::new),

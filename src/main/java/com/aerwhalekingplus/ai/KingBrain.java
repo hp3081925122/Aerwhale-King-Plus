@@ -19,6 +19,7 @@ public final class KingBrain {
     public boolean chargeWarned;
     public boolean wasStunned;
     public boolean wasShooting;
+    public boolean wasDashing;
     public int stunTicks;
     public int phaseTicks;
 

@@ -32,11 +32,6 @@ public final class KingConfig {
     public static final ForgeConfigSpec.DoubleValue CLOUD_TORRENT_RADIUS;
     public static final ForgeConfigSpec.IntValue CLOUD_TORRENT_WARN;
 
-    public static final SkillConfig BREACH_CHARGE;
-    public static final ForgeConfigSpec.IntValue BREACH_CHARGE_COUNT;
-    public static final ForgeConfigSpec.IntValue BREACH_CHARGE_WARN;
-    public static final ForgeConfigSpec.DoubleValue BREACH_CHARGE_SPEED;
-    public static final ForgeConfigSpec.DoubleValue BREACH_CHARGE_LENGTH;
 
     public static final SkillConfig GEYSER;
     public static final ForgeConfigSpec.IntValue GEYSER_MARKS;
@@ -93,14 +88,6 @@ public final class KingConfig {
         CLOUD_TORRENT_MARKS = b.comment("每名目标每波落点数，第二阶段 +2").defineInRange("marks", 4, 1, 16);
         CLOUD_TORRENT_RADIUS = b.comment("落点半径").defineInRange("radius", 2.6, 0.5, 8.0);
         CLOUD_TORRENT_WARN = b.comment("预警时间（tick）").defineInRange("warnTicks", 24, 6, 200);
-        b.pop();
-
-        b.comment("连环破浪冲撞：地面画出预警线后沿线连续冲撞，举盾格挡同样能把它撞晕").push("breachCharge");
-        BREACH_CHARGE = new SkillConfig(b, 300, 1.1, 10, 1);
-        BREACH_CHARGE_COUNT = b.comment("冲撞次数，第二阶段 +1").defineInRange("count", 2, 1, 6);
-        BREACH_CHARGE_WARN = b.comment("每次冲撞前的预警时间（tick），第二阶段 ×0.75").defineInRange("warnTicks", 22, 5, 200);
-        BREACH_CHARGE_SPEED = b.comment("冲撞速度（格/tick）").defineInRange("speed", 1.7, 0.3, 5.0);
-        BREACH_CHARGE_LENGTH = b.comment("冲撞距离").defineInRange("length", 30.0, 8.0, 80.0);
         b.pop();
 
         b.comment("喷潮间歇泉：在目标脚下与周围依次喷出水汽柱，把敌人冲上半空").push("geyser");

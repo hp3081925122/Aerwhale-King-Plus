@@ -196,10 +196,26 @@ public class AerwhaleKingPlus {
                 Vec3 to = KingCombat.onGround(level, aim);
                 KingFx.line(level, from.add(0, 0.06, 0), to.add(0, 0.06, 0), 4.0F, 16, FxType.DANGER);
                 KingFx.circle(level, to.add(0, 0.05, 0), 2.5F, 16, FxType.DANGER);
+                KingFx.ripple(level, to.add(0, 0.06, 0), 5.0F, 0.8F, 14, FxType.DANGER);
+                KingFx.beam(level, p.add(0, 2.0, 0), aim.add(0, 1.0, 0), 0.35F, 0.0F, 16, FxType.DANGER);
+                level.playSound(null, to.x, to.y, to.z, SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.HOSTILE, 2.0F, 0.6F);
             }
         }
         boolean dashing = king.hasTargetPos() && !brain.busy;
+        if (dashing && !brain.wasDashing) {
+            KingFx.shockwave(level, p.add(0, 2.0, 0), 6.0F, 12, FxType.CLOUD);
+            KingFx.shake(level, p, 0.4F, 24.0F, 10);
+            level.sendParticles(ParticleTypes.CLOUD, p.x, p.y + 2.0, p.z, 40, 1.8, 1.2, 1.8, 0.3);
+        }
+        if (!dashing && brain.wasDashing && !king.isStunned()) {
+            Vec3 c = KingCombat.onGround(level, p.add(0, 2.0, 0));
+            KingFx.shockwave(level, c.add(0, 0.1, 0), 6.0F, 14, FxType.SKY);
+            KingFx.ripple(level, c.add(0, 0.08, 0), 7.0F, 1.0F, 16, FxType.CLOUD);
+            level.sendParticles(ParticleTypes.CLOUD, p.x, p.y + 1.0, p.z, 30, 2.0, 0.8, 2.0, 0.25);
+        }
+        brain.wasDashing = dashing;
         if (dashing) {
+            level.sendParticles(ParticleTypes.CLOUD, p.x, p.y + 1.5, p.z, 6, 1.6, 0.8, 1.6, 0.05);
             KingFx.beam(level, p.subtract(fwd.scale(6.0)).add(0, 2.0, 0), p.add(0, 2.0, 0), 1.2F, 0.0F, 6, FxType.CLOUD);
             if (king.tickCount % 3 == 0) {
                 KingFx.shockwave(level, KingCombat.onGround(level, p).add(0, 0.06, 0), 3.2F, 10, FxType.SKY);
