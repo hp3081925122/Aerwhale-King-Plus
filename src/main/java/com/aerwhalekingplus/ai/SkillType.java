@@ -15,22 +15,20 @@ import com.aerwhalekingplus.config.KingConfig;
 import java.util.function.Function;
 
 public enum SkillType {
-    WHALE_SONG("鲸歌震波", KingConfig.WHALE_SONG, WhaleSongSkill::new),
-    CLOUD_TORRENT("云潮倾泻", KingConfig.CLOUD_TORRENT, CloudTorrentSkill::new),
-    GEYSER("喷潮间歇泉", KingConfig.GEYSER, GeyserSkill::new),
-    STORM_VORTEX("风暴漩涡", KingConfig.STORM_VORTEX, StormVortexSkill::new),
-    WHALE_DIVE("鲸落俯冲", KingConfig.WHALE_DIVE, WhaleDiveSkill::new),
-    CUMULUS_PILLARS("积云石柱", KingConfig.CUMULUS_PILLARS, CumulusPillarsSkill::new),
-    TIDAL_REBOUND("狂澜回旋", KingConfig.TIDAL_REBOUND, TidalReboundSkill::new),
-    FOG_AMBUSH("雾隐突袭", KingConfig.FOG_AMBUSH, FogAmbushSkill::new),
-    SKY_FALL("天穹坠落", KingConfig.SKY_FALL, SkyFallSkill::new);
+    WHALE_SONG(KingConfig.WHALE_SONG, WhaleSongSkill::new),
+    CLOUD_TORRENT(KingConfig.CLOUD_TORRENT, CloudTorrentSkill::new),
+    GEYSER(KingConfig.GEYSER, GeyserSkill::new),
+    STORM_VORTEX(KingConfig.STORM_VORTEX, StormVortexSkill::new),
+    WHALE_DIVE(KingConfig.WHALE_DIVE, WhaleDiveSkill::new),
+    CUMULUS_PILLARS(KingConfig.CUMULUS_PILLARS, CumulusPillarsSkill::new),
+    TIDAL_REBOUND(KingConfig.TIDAL_REBOUND, TidalReboundSkill::new),
+    FOG_AMBUSH(KingConfig.FOG_AMBUSH, FogAmbushSkill::new),
+    SKY_FALL(KingConfig.SKY_FALL, SkyFallSkill::new);
 
-    public final String displayName;
     public final KingConfig.SkillConfig config;
     private final Function<KingSkillGoal, KingSkill> factory;
 
-    SkillType(String displayName, KingConfig.SkillConfig config, Function<KingSkillGoal, KingSkill> factory) {
-        this.displayName = displayName;
+    SkillType(KingConfig.SkillConfig config, Function<KingSkillGoal, KingSkill> factory) {
         this.config = config;
         this.factory = factory;
     }
