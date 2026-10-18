@@ -23,7 +23,7 @@ public class StormVortexSkill extends KingSkill {
     private static final int FORM = 20;
     private static final double ORBIT = 11.0;
     private static final double ORBIT_HEIGHT = 8.0;
-    private static final int LOB_TICKS = 22;
+    private static final int LOB_TICKS = 26;
 
     private Vec3 center = Vec3.ZERO;
     private double angle;
@@ -86,7 +86,7 @@ public class StormVortexSkill extends KingSkill {
 
     private void lob(LivingEntity t) {
         ServerLevel level = this.g.level();
-        Vec3 aim = t.position().add(t.getDeltaMovement().multiply(LOB_TICKS * 0.6, 0.0, LOB_TICKS * 0.6));
+        Vec3 aim = t.position().add(t.getDeltaMovement().multiply(13.2, 0.0, 13.2));
         aim = this.g.clampToArena(aim, 1.0);
         Vec3 land = this.g.groundAt(aim.add(0, 2.0, 0));
         KingFx.circle(level, land.add(0, 0.05, 0), 2.2F, LOB_TICKS, FxType.DANGER);
