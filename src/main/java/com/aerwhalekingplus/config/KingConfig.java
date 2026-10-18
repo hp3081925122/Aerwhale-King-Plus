@@ -19,6 +19,7 @@ public final class KingConfig {
     public static final ForgeConfigSpec.BooleanValue STAGE_ROAR;
     public static final ForgeConfigSpec.BooleanValue ORIGINAL_FX;
     public static final ForgeConfigSpec.BooleanValue PROJECTILE_IMMUNE;
+    public static final ForgeConfigSpec.BooleanValue DAMAGE_CAP;
     public static final ForgeConfigSpec.BooleanValue DEBUG_LOGGING;
 
     public static final SkillConfig WHALE_SONG;
@@ -71,6 +72,7 @@ public final class KingConfig {
         COMBAT_RANGE = b.comment("技能索敌范围").defineInRange("combatRange", 40.0, 8.0, 256.0);
         STAGE_ROAR = b.comment("进入第二阶段时是否立刻释放三重鲸歌震波").define("stageRoar", true);
         ORIGINAL_FX = b.comment("为原版冲撞、云弹、喷雾、撞地眩晕追加预警与特效").define("originalFx", true);
+        DAMAGE_CAP = b.comment("是否保留原版限伤：未眩晕时伤害 ×0.3 且单次最多 5 点，眩晕时单次最多 18 点；关闭后受到完整伤害").define("damageCap", false);
         PROJECTILE_IMMUNE = b.comment("是否保留原版的弹射物免疫；关闭后弹射物可以伤害帝王云鲸（仍受原版伤害上限限制）").define("projectileImmune", false);
         DEBUG_LOGGING = b.comment("输出调试日志").define("debugLogging", false);
         b.pop();
@@ -101,7 +103,7 @@ public final class KingConfig {
         STORM_VORTEX = new SkillConfig(b, 340, 0.5, 8, 1);
         STORM_VORTEX_DURATION = b.comment("风涡持续时间（tick），第二阶段 ×1.25").defineInRange("duration", 120, 20, 1200);
         STORM_VORTEX_RADIUS = b.comment("吸引半径（风眼半径为其 0.2 倍）").defineInRange("radius", 14.0, 4.0, 48.0);
-        STORM_VORTEX_PULL = b.comment("吸引强度（每 tick 速度增量，受击退抗性影响）").defineInRange("pull", 0.06, 0.0, 1.0);
+        STORM_VORTEX_PULL = b.comment("吸引强度（每 tick 速度增量，受击退抗性影响）").defineInRange("pull", 0.03, 0.0, 1.0);
         STORM_VORTEX_SHOT_MULTIPLIER = b.comment("抛射云弹的伤害倍率").defineInRange("shotDamageMultiplier", 0.6, 0.0, 1000.0);
         STORM_VORTEX_SHOT_GAP = b.comment("抛射云弹间隔（tick），第二阶段 ×0.7").defineInRange("shotGap", 14, 2, 200);
         b.pop();

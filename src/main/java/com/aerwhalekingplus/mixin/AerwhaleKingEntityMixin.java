@@ -13,7 +13,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
@@ -61,5 +63,21 @@ public abstract class AerwhaleKingEntityMixin {
         if (brain.phaseTicks == 0 && KingConfig.DEBUG_LOGGING.get()) {
             AerwhaleKingPlus.LOGGER.info("[AerwhaleKingPlus] king {} phasing ended at y {}", king.getId(), String.format("%.1f", king.getY()));
         }
+    }
+
+    @ModifyConstant(method = "hurt", constant = @Constant(floatValue = 0.3F), remap = true)
+    private float aerwhalekingplus$damageScale(float value) {
+        if (KingConfig.DAMAGE_CAP.get()) {
+            return value;
+        }
+        return 1.0F;
+    }
+
+    @ModifyConstant(method = "hurt", constant = {@Constant(floatValue = 5.0F), @Constant(floatValue = 18.0F)}, remap = true)
+    private float aerwhalekingplus$damageLimit(float value) {
+        if (KingConfig.DAMAGE_CAP.get()) {
+            return value;
+        }
+        return Float.MAX_VALUE;
     }
 }
