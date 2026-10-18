@@ -212,7 +212,7 @@ public class FogAmbushSkill extends KingSkill {
             this.g.sound(AetherSoundEvents.ENTITY_ZEPHYR_SHOOT.get(), 2.5F, 0.8F);
             KingFx.shake(level, e.position(), 0.6F, 10.0F, 8);
         }
-        if (this.travelled >= this.length || this.g.king.horizontalCollision || this.st >= (int) (this.length / SPEED) + 4) {
+        if (this.travelled >= this.length || this.st >= (int) (this.length / SPEED) + 4) {
             this.g.king.setPosTargetted(false);
             this.setState(RECOVER);
         }

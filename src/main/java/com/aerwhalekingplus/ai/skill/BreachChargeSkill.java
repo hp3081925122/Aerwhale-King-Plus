@@ -168,7 +168,7 @@ public class BreachChargeSkill extends KingSkill {
             this.g.sound(AetherSoundEvents.ENTITY_ZEPHYR_SHOOT.get(), 2.5F, 1.0F);
             KingFx.shake(level, e.position(), 0.5F, 10.0F, 8);
         }
-        if (this.travelled >= this.length || this.g.king.horizontalCollision || this.st >= (int) (this.length / this.speed) + 4) {
+        if (this.travelled >= this.length || this.st >= (int) (this.length / this.speed) + 4) {
             this.setState(RECOVER);
         }
     }

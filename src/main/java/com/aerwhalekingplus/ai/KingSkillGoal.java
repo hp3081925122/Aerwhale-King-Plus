@@ -143,6 +143,11 @@ public class KingSkillGoal extends Goal {
         }
         KingBrain brain = this.brain();
         brain.busy = false;
+        if (!this.king.isStunned() && this.king.getDungeon() != null && this.king.getY() <= this.origin().y + 2.0) {
+            brain.phaseTicks = 60;
+            Vec3 vel = this.king.getDeltaMovement();
+            this.king.setDeltaMovement(vel.x * 0.3, Math.max(vel.y, 0.6), vel.z * 0.3);
+        }
         brain.nextAction = this.level().getGameTime() + (long) (KingConfig.ACTION_INTERVAL.get() * brain.cooldownMultiplier());
         this.king.setXRot(0.0F);
         this.skill = null;

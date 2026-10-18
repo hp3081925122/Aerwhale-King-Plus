@@ -20,6 +20,7 @@ public final class KingBrain {
     public boolean wasStunned;
     public boolean wasShooting;
     public int stunTicks;
+    public int phaseTicks;
 
     private KingBrain(AerwhaleKingEntity king) {
         this.stage = stageOf(king);
