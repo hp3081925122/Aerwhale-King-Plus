@@ -148,6 +148,19 @@ public class AerwhaleKingPlus {
         if (isVirtual(king) && !king.isBossFight() && king.getDungeon() != null && king.tickCount % 10 == 0 && level.getDifficulty() != Difficulty.PEACEFUL) {
             this.wakeVirtual(level, king);
         }
+        if (king.isBossFight() && king.getDungeon() != null && !king.isStunned()) {
+            Vec3 o = king.getDungeon().originCoordinates();
+            double dx = o.x - king.getX();
+            double dz = o.z - king.getZ();
+            double d = Math.sqrt(dx * dx + dz * dz);
+            if (d > KingSkillGoal.arenaRadius(king) + 0.5) {
+                Vec3 vel = king.getDeltaMovement();
+                king.setDeltaMovement(dx / d * 0.35, Math.max(vel.y, 0.25), dz / d * 0.35);
+                if (KingConfig.DEBUG_LOGGING.get() && king.tickCount % 20 == 0) {
+                    LOGGER.info("[AerwhaleKingPlus] king {} outside arena ({} > {}), pulling back", king.getId(), String.format("%.1f", d), String.format("%.1f", KingSkillGoal.arenaRadius(king)));
+                }
+            }
+        }
         if (KingConfig.ORIGINAL_FX.get()) {
             this.originalFx(level, king, brain);
         }

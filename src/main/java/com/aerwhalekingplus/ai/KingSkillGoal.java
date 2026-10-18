@@ -187,10 +187,14 @@ public class KingSkillGoal extends Goal {
     }
 
     public double arenaRadius() {
-        if (this.king.getDungeon() == null) {
+        return arenaRadius(this.king);
+    }
+
+    public static double arenaRadius(AerwhaleKingEntity king) {
+        if (king.getDungeon() == null) {
             return KingConfig.ARENA_RADIUS.get();
         }
-        AABB box = this.king.getDungeon().roomBounds();
+        AABB box = king.getDungeon().roomBounds();
         return Math.max(6.0, (box.maxX - box.minX) * 0.5);
     }
 
@@ -204,6 +208,25 @@ public class KingSkillGoal extends Goal {
             return p;
         }
         return new Vec3(o.x + dx / d * max, p.y, o.z + dz / d * max);
+    }
+
+    public double reach(Vec3 from, Vec3 dir, double length, double margin) {
+        Vec3 o = this.origin();
+        double r = Math.max(2.0, this.arenaRadius() - margin);
+        double fx = from.x - o.x;
+        double fz = from.z - o.z;
+        double b = fx * dir.x + fz * dir.z;
+        double c = fx * fx + fz * fz - r * r;
+        double disc = b * b - c;
+        if (disc < 0.0) {
+            return 0.0;
+        }
+        double exit = -b + Math.sqrt(disc);
+        double clipped = Math.max(0.0, Math.min(length, exit));
+        if (clipped < length && KingConfig.DEBUG_LOGGING.get()) {
+            AerwhaleKingPlus.LOGGER.info("[AerwhaleKingPlus] king {} dash clipped {} -> {} (arena radius {})", this.king.getId(), String.format("%.1f", length), String.format("%.1f", clipped), String.format("%.1f", r));
+        }
+        return clipped;
     }
 
     public Vec3 pos() {

@@ -66,7 +66,7 @@ public class BreachChargeSkill extends KingSkill {
         }
         double a = Math.atan2(flat.z, flat.x) + (this.g.king.getRandom().nextDouble() - 0.5) * 1.2;
         Vec3 p = t.position().add(Math.cos(a) * START_DISTANCE, 0, Math.sin(a) * START_DISTANCE);
-        p = this.g.clampToArena(p, 2.0);
+        p = this.g.clampToArena(p, 5.0);
         this.height = this.g.ground(t.position()) + 0.4;
         this.start = new Vec3(p.x, this.height, p.z);
         this.setState(SETUP);
@@ -129,6 +129,7 @@ public class BreachChargeSkill extends KingSkill {
         }
         this.dir = flat.normalize();
         this.start = new Vec3(this.g.pos().x, this.height, this.g.pos().z);
+        this.length = this.g.reach(this.start, this.dir, KingConfig.BREACH_CHARGE_LENGTH.get(), 3.0);
         Vec3 groundStart = this.g.groundAt(this.start.add(0, 2.0, 0));
         Vec3 end = this.start.add(this.dir.scale(this.length));
         Vec3 groundEnd = this.g.groundAt(new Vec3(end.x, this.height + 2.0, end.z));
@@ -167,7 +168,7 @@ public class BreachChargeSkill extends KingSkill {
             this.g.sound(AetherSoundEvents.ENTITY_ZEPHYR_SHOOT.get(), 2.5F, 1.0F);
             KingFx.shake(level, e.position(), 0.5F, 10.0F, 8);
         }
-        if (this.travelled >= this.length || this.st >= (int) (this.length / this.speed) + 4) {
+        if (this.travelled >= this.length || this.g.king.horizontalCollision || this.st >= (int) (this.length / this.speed) + 4) {
             this.setState(RECOVER);
         }
     }

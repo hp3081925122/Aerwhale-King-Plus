@@ -84,7 +84,7 @@ public class FogAmbushSkill extends KingSkill {
                     back = new Vec3(1, 0, 0);
                 }
                 double a = Math.atan2(back.z, back.x) + (this.g.king.getRandom().nextDouble() - 0.5) * 1.0;
-                Vec3 p = this.g.clampToArena(t.position().add(Math.cos(a) * BEHIND, 0, Math.sin(a) * BEHIND), 2.0);
+                Vec3 p = this.g.clampToArena(t.position().add(Math.cos(a) * BEHIND, 0, Math.sin(a) * BEHIND), 5.0);
                 this.height = this.g.ground(t.position()) + 0.4;
                 this.spot = new Vec3(p.x, this.height, p.z);
             }
@@ -177,8 +177,8 @@ public class FogAmbushSkill extends KingSkill {
         }
         double dist = flat.length();
         this.dir = flat.scale(1.0 / dist);
-        this.length = dist + 8.0;
         this.spot = new Vec3(this.g.pos().x, this.height, this.g.pos().z);
+        this.length = this.g.reach(this.spot, this.dir, dist + 8.0, 3.0);
         ServerLevel level = this.g.level();
         Vec3 groundAim = this.g.groundAt(aim.add(0, 1.0, 0));
         KingFx.circle(level, groundAim.add(0, 0.05, 0), 2.4F, this.warn + 4, FxType.DANGER);
@@ -212,7 +212,7 @@ public class FogAmbushSkill extends KingSkill {
             this.g.sound(AetherSoundEvents.ENTITY_ZEPHYR_SHOOT.get(), 2.5F, 0.8F);
             KingFx.shake(level, e.position(), 0.6F, 10.0F, 8);
         }
-        if (this.travelled >= this.length || this.st >= (int) (this.length / SPEED) + 4) {
+        if (this.travelled >= this.length || this.g.king.horizontalCollision || this.st >= (int) (this.length / SPEED) + 4) {
             this.g.king.setPosTargetted(false);
             this.setState(RECOVER);
         }
