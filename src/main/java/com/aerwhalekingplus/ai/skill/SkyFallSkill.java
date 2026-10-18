@@ -37,7 +37,7 @@ public class SkyFallSkill extends KingSkill {
     @Override
     public void start() {
         Vec3 o = this.g.origin();
-        this.center = this.g.groundAt(o.add(0, 2.0, 0));
+        this.center = this.g.floorCenter();
         this.spot = new Vec3(o.x, this.center.y + RISE_HEIGHT, o.z);
         this.radius = (float) (double) KingConfig.SKY_FALL_RADIUS.get();
         this.g.sound(LCSounds.ENTITY_AERWHALE_KING_CHARGE, 4.0F, 0.6F);

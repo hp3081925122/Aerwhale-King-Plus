@@ -174,7 +174,7 @@ public class AerwhaleKingPlus {
         king.setTarget(players.get(king.getRandom().nextInt(players.size())));
         king.setBossFight(true);
         level.playSound(null, king.getX(), king.getY(), king.getZ(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.7F, 2.0F);
-        Vec3 o = king.getDungeon().originCoordinates();
+        Vec3 o = KingSkillGoal.floorCenter(king);
         KingFx.ripple(level, o.add(0, 0.1, 0), (float) (double) KingConfig.ARENA_RADIUS.get(), 2.0F, 30, FxType.GOLD);
         if (KingConfig.DEBUG_LOGGING.get()) {
             LOGGER.info("[AerwhaleKingPlus] king {} woke up in virtual arena, target {}", king.getId(), king.getTarget());
@@ -224,8 +224,8 @@ public class AerwhaleKingPlus {
         brain.wasStunned = stunned;
         boolean shooting = king.isShooting();
         if (shooting && !brain.wasShooting && !brain.busy && king.getFogTime() >= 400 && king.getDungeon() != null) {
-            Vec3 c = KingCombat.onGround(level, p.add(0, 2.0, 0));
-            KingFx.shockwave(level, c.add(0, 0.1, 0), (float) (double) KingConfig.ARENA_RADIUS.get(), 34, FxType.MIST);
+            Vec3 c = KingSkillGoal.floorCenter(king);
+            KingFx.shockwave(level, c.add(0, 0.1, 0), (float) KingSkillGoal.arenaRadius(king), 34, FxType.MIST);
             KingFx.column(level, c, 3.0F, 10.0F, 34, FxType.MIST);
             KingFx.shake(level, c, 0.3F, 30.0F, 16);
             level.sendParticles(ParticleTypes.CLOUD, p.x, p.y + 3.0, p.z, 60, 2.5, 1.0, 2.5, 0.2);

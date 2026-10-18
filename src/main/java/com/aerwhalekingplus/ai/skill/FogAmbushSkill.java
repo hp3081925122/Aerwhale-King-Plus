@@ -136,7 +136,7 @@ public class FogAmbushSkill extends KingSkill {
         int time = VANISH_TICKS * this.strikes + (this.warn + 30) * this.strikes + 40;
         this.g.king.setFogTime(time);
         this.playerFog(time);
-        Vec3 c = this.g.groundAt(this.g.pos());
+        Vec3 c = this.g.floorCenter();
         KingFx.shockwave(level, c.add(0, 0.1, 0), (float) this.g.arenaRadius(), 30, FxType.MIST);
         KingFx.column(level, c, 3.0F, 10.0F, 30, FxType.MIST);
         KingFx.shake(level, c, 0.3F, 30.0F, 16);

@@ -42,8 +42,8 @@ public class WhaleSongSkill extends KingSkill {
         if (this.g.roarCast) {
             this.rings++;
         }
-        Vec3 here = this.g.clampToArena(this.g.pos(), 6.0);
-        this.spot = new Vec3(here.x, this.g.ground(here) + 9.0, here.z);
+        this.center = this.g.floorCenter();
+        this.spot = this.center.add(0, 9.0, 0);
         this.g.sound(LCSounds.ENTITY_AERWHALE_KING_CHARGE, 3.0F, 0.6F);
         this.setState(RISE);
     }
@@ -61,7 +61,6 @@ public class WhaleSongSkill extends KingSkill {
                 this.g.burst(ParticleTypes.CLOUD, this.g.mouth(), 4, 0.8, 0.02);
             }
             if (this.st >= RISE_TICKS) {
-                this.center = this.g.groundAt(this.g.pos());
                 KingFx.circle(this.g.level(), this.center.add(0, 0.05, 0), 3.0F, RING_GAP * this.rings + 10, FxType.GOLD);
                 this.setState(SING);
             }

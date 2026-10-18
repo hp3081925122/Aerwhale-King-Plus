@@ -52,8 +52,7 @@ public class StormVortexSkill extends KingSkill {
         if (this.g.king.getRandom().nextBoolean()) {
             this.orbitSign = -1;
         }
-        Vec3 o = this.g.origin();
-        this.center = this.g.groundAt(o.add(0, 2.0, 0));
+        this.center = this.g.floorCenter();
         Vec3 rel = this.g.pos().subtract(this.center);
         this.angle = Math.atan2(rel.z, rel.x);
         float radius = (float) (double) KingConfig.STORM_VORTEX_RADIUS.get();

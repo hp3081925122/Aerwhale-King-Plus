@@ -191,6 +191,21 @@ public class KingSkillGoal extends Goal {
         return this.king.getDungeon().originCoordinates();
     }
 
+    public Vec3 floorCenter() {
+        return floorCenter(this.king);
+    }
+
+    public static Vec3 floorCenter(AerwhaleKingEntity king) {
+        if (king.getDungeon() == null) {
+            return KingCombat.onGround(king.level(), king.position());
+        }
+        Vec3 o = king.getDungeon().originCoordinates();
+        if (AerwhaleKingPlus.isVirtual(king)) {
+            return KingCombat.onGround(king.level(), o.add(0, 1.0, 0));
+        }
+        return o;
+    }
+
     public double arenaRadius() {
         return arenaRadius(this.king);
     }
