@@ -1,8 +1,13 @@
 package com.aerwhalekingplus.mixin;
 
 import com.aerwhalekingplus.AerwhaleKingPlus;
+import com.aerwhalekingplus.config.KingConfig;
 import com.legacy.lost_aether.entity.AerwhaleKingEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
@@ -17,5 +22,13 @@ public abstract class AerwhaleKingEntityMixin {
             return false;
         }
         return level.setBlockAndUpdate(pos, state);
+    }
+
+    @Redirect(method = "hurt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/damagesource/DamageSource;is(Lnet/minecraft/tags/TagKey;)Z"), remap = true)
+    private boolean aerwhalekingplus$projectileImmunity(DamageSource source, TagKey<DamageType> tag) {
+        if (tag == DamageTypeTags.IS_PROJECTILE && !KingConfig.PROJECTILE_IMMUNE.get() && source.getEntity() != (Object) this) {
+            return false;
+        }
+        return source.is(tag);
     }
 }

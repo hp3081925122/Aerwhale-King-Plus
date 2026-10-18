@@ -3,10 +3,10 @@ package com.aerwhalekingplus.ai;
 import com.aerwhalekingplus.ai.skill.BreachChargeSkill;
 import com.aerwhalekingplus.ai.skill.CloudTorrentSkill;
 import com.aerwhalekingplus.ai.skill.FogAmbushSkill;
-import com.aerwhalekingplus.ai.skill.GaleBreathSkill;
 import com.aerwhalekingplus.ai.skill.GeyserSkill;
 import com.aerwhalekingplus.ai.skill.KingSkill;
 import com.aerwhalekingplus.ai.skill.SkyFallSkill;
+import com.aerwhalekingplus.ai.skill.StormVortexSkill;
 import com.aerwhalekingplus.ai.skill.WhaleSongSkill;
 import com.aerwhalekingplus.config.KingConfig;
 
@@ -17,7 +17,7 @@ public enum SkillType {
     CLOUD_TORRENT(KingConfig.CLOUD_TORRENT, CloudTorrentSkill::new),
     BREACH_CHARGE(KingConfig.BREACH_CHARGE, BreachChargeSkill::new),
     GEYSER(KingConfig.GEYSER, GeyserSkill::new),
-    GALE_BREATH(KingConfig.GALE_BREATH, GaleBreathSkill::new),
+    STORM_VORTEX(KingConfig.STORM_VORTEX, StormVortexSkill::new),
     FOG_AMBUSH(KingConfig.FOG_AMBUSH, FogAmbushSkill::new),
     SKY_FALL(KingConfig.SKY_FALL, SkyFallSkill::new);
 

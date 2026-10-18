@@ -18,6 +18,7 @@ public final class KingConfig {
     public static final ForgeConfigSpec.DoubleValue COMBAT_RANGE;
     public static final ForgeConfigSpec.BooleanValue STAGE_ROAR;
     public static final ForgeConfigSpec.BooleanValue ORIGINAL_FX;
+    public static final ForgeConfigSpec.BooleanValue PROJECTILE_IMMUNE;
     public static final ForgeConfigSpec.BooleanValue DEBUG_LOGGING;
 
     public static final SkillConfig WHALE_SONG;
@@ -42,10 +43,12 @@ public final class KingConfig {
     public static final ForgeConfigSpec.DoubleValue GEYSER_RADIUS;
     public static final ForgeConfigSpec.IntValue GEYSER_WARN;
 
-    public static final SkillConfig GALE_BREATH;
-    public static final ForgeConfigSpec.DoubleValue GALE_BREATH_RANGE;
-    public static final ForgeConfigSpec.DoubleValue GALE_BREATH_SWEEP;
-    public static final ForgeConfigSpec.IntValue GALE_BREATH_DURATION;
+    public static final SkillConfig STORM_VORTEX;
+    public static final ForgeConfigSpec.IntValue STORM_VORTEX_DURATION;
+    public static final ForgeConfigSpec.DoubleValue STORM_VORTEX_RADIUS;
+    public static final ForgeConfigSpec.DoubleValue STORM_VORTEX_PULL;
+    public static final ForgeConfigSpec.DoubleValue STORM_VORTEX_SHOT_MULTIPLIER;
+    public static final ForgeConfigSpec.IntValue STORM_VORTEX_SHOT_GAP;
 
     public static final SkillConfig FOG_AMBUSH;
     public static final ForgeConfigSpec.IntValue FOG_AMBUSH_STRIKES;
@@ -73,6 +76,7 @@ public final class KingConfig {
         COMBAT_RANGE = b.comment("技能索敌范围").defineInRange("combatRange", 40.0, 8.0, 256.0);
         STAGE_ROAR = b.comment("进入第二阶段时是否立刻释放三重鲸歌震波").define("stageRoar", true);
         ORIGINAL_FX = b.comment("为原版冲撞、云弹、喷雾、撞地眩晕追加预警与特效").define("originalFx", true);
+        PROJECTILE_IMMUNE = b.comment("是否保留原版的弹射物免疫；关闭后弹射物可以伤害帝王云鲸（仍受原版伤害上限限制）").define("projectileImmune", false);
         DEBUG_LOGGING = b.comment("输出调试日志").define("debugLogging", false);
         b.pop();
 
@@ -106,11 +110,13 @@ public final class KingConfig {
         GEYSER_WARN = b.comment("预警时间（tick）").defineInRange("warnTicks", 26, 6, 200);
         b.pop();
 
-        b.comment("风暴吐息：悬停后张口吐出横扫的风暴吐息，扫过的敌人持续受伤并被推开").push("galeBreath");
-        GALE_BREATH = new SkillConfig(b, 300, 0.45, 8, 1);
-        GALE_BREATH_RANGE = b.comment("吐息长度").defineInRange("range", 20.0, 6.0, 64.0);
-        GALE_BREATH_SWEEP = b.comment("横扫半角（度）").defineInRange("sweepAngle", 35.0, 0.0, 90.0);
-        GALE_BREATH_DURATION = b.comment("吐息持续时间（tick），第二阶段 ×1.3，期间每 8 tick 对同一目标结算一次伤害").defineInRange("duration", 36, 10, 400);
+        b.comment("风暴漩涡：在竞技场中心生成持续吸引的风涡，风眼内持续受伤；云鲸绕风涡盘旋并向目标抛射云弹，结束时风涡向外爆开。damageMultiplier 为风眼与爆开伤害倍率").push("stormVortex");
+        STORM_VORTEX = new SkillConfig(b, 340, 0.5, 8, 1);
+        STORM_VORTEX_DURATION = b.comment("风涡持续时间（tick），第二阶段 ×1.25").defineInRange("duration", 120, 20, 1200);
+        STORM_VORTEX_RADIUS = b.comment("吸引半径（风眼半径为其 0.2 倍）").defineInRange("radius", 14.0, 4.0, 48.0);
+        STORM_VORTEX_PULL = b.comment("吸引强度（每 tick 速度增量，受击退抗性影响）").defineInRange("pull", 0.06, 0.0, 1.0);
+        STORM_VORTEX_SHOT_MULTIPLIER = b.comment("抛射云弹的伤害倍率").defineInRange("shotDamageMultiplier", 0.6, 0.0, 1000.0);
+        STORM_VORTEX_SHOT_GAP = b.comment("抛射云弹间隔（tick），第二阶段 ×0.7").defineInRange("shotGap", 14, 2, 200);
         b.pop();
 
         b.comment("雾隐突袭：喷出浓雾隐去身形，绕到目标身后，从雾中冲出突袭，冲出前目标脚下出现预警").push("fogAmbush");
