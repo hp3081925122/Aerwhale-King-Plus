@@ -1,0 +1,35 @@
+package com.aerwhalekingplus.ai;
+
+import com.aerwhalekingplus.ai.skill.BreachChargeSkill;
+import com.aerwhalekingplus.ai.skill.CloudTorrentSkill;
+import com.aerwhalekingplus.ai.skill.FogAmbushSkill;
+import com.aerwhalekingplus.ai.skill.GaleBreathSkill;
+import com.aerwhalekingplus.ai.skill.GeyserSkill;
+import com.aerwhalekingplus.ai.skill.KingSkill;
+import com.aerwhalekingplus.ai.skill.SkyFallSkill;
+import com.aerwhalekingplus.ai.skill.WhaleSongSkill;
+import com.aerwhalekingplus.config.KingConfig;
+
+import java.util.function.Function;
+
+public enum SkillType {
+    WHALE_SONG(KingConfig.WHALE_SONG, WhaleSongSkill::new),
+    CLOUD_TORRENT(KingConfig.CLOUD_TORRENT, CloudTorrentSkill::new),
+    BREACH_CHARGE(KingConfig.BREACH_CHARGE, BreachChargeSkill::new),
+    GEYSER(KingConfig.GEYSER, GeyserSkill::new),
+    GALE_BREATH(KingConfig.GALE_BREATH, GaleBreathSkill::new),
+    FOG_AMBUSH(KingConfig.FOG_AMBUSH, FogAmbushSkill::new),
+    SKY_FALL(KingConfig.SKY_FALL, SkyFallSkill::new);
+
+    public final KingConfig.SkillConfig config;
+    private final Function<KingSkillGoal, KingSkill> factory;
+
+    SkillType(KingConfig.SkillConfig config, Function<KingSkillGoal, KingSkill> factory) {
+        this.config = config;
+        this.factory = factory;
+    }
+
+    public KingSkill create(KingSkillGoal goal) {
+        return this.factory.apply(goal);
+    }
+}

@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.aerwhalekingplus.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "aerwhalekingplus.refmap.json",
+  "mixins": [
+    "AerwhaleKingEntityMixin",
+    "ChargeGoalAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
