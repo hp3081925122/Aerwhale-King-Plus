@@ -85,13 +85,10 @@ public class SkyFallSkill extends KingSkill {
             return;
         }
         Vec3 d = this.center.subtract(this.g.pos());
-        this.g.king.setDeltaMovement(new Vec3(d.x * 0.2, Math.max(-2.8, d.y + 0.05), d.z * 0.2));
+        this.g.king.setDeltaMovement(new Vec3(d.x * 0.2, -2.8, d.z * 0.2));
         this.g.faceDir(new Vec3(d.x + this.g.forward().x * 0.01, 0, d.z + this.g.forward().z * 0.01), 80.0F, 10.0F);
         KingFx.beam(level, this.g.pos().add(0, 10.0, 0), this.g.pos().add(0, 2.0, 0), 1.6F, 0.0F, 6, FxType.CLOUD);
-        if (this.g.pos().y <= this.center.y + 0.3 || this.g.king.onGround() || this.st >= FALL_MAX) {
-            if (this.g.pos().y < this.center.y) {
-                this.g.king.setPos(this.g.pos().x, this.center.y, this.g.pos().z);
-            }
+        if (this.g.pos().y <= this.center.y + 1.5 || this.g.king.onGround() || this.st >= FALL_MAX) {
             this.impact();
             this.finish();
         }
