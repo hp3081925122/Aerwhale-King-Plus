@@ -60,9 +60,6 @@ public abstract class AerwhaleKingEntityMixin {
         if (king.getY() > king.getDungeon().originCoordinates().y + 2.0) {
             brain.phaseTicks = 0;
         }
-        if (brain.phaseTicks == 0 && KingConfig.DEBUG_LOGGING.get()) {
-            AerwhaleKingPlus.LOGGER.info("[AerwhaleKingPlus] king {} phasing ended at y {}", king.getId(), String.format("%.1f", king.getY()));
-        }
     }
 
     @ModifyConstant(method = "hurt", constant = @Constant(floatValue = 0.3F), remap = true)

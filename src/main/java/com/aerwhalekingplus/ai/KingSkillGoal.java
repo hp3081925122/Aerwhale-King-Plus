@@ -64,6 +64,9 @@ public class KingSkillGoal extends Goal {
             this.roarCast = true;
             return true;
         }
+        if (brain.chargesDone < brain.chargesNeeded()) {
+            return false;
+        }
         long now = this.level().getGameTime();
         if (now < brain.nextAction) {
             return false;
@@ -112,6 +115,7 @@ public class KingSkillGoal extends Goal {
         if (this.roarCast) {
             brain.pendingRoar = false;
         } else {
+            brain.chargesDone = 0;
             brain.ready.put(this.skillType, now + (long) (this.skillType.config.cooldown.get() * brain.cooldownMultiplier()));
         }
         this.lockedTarget = this.king.getTarget();
@@ -122,9 +126,6 @@ public class KingSkillGoal extends Goal {
             for (Player p : this.level().getEntitiesOfClass(Player.class, this.king.getDungeon().roomBounds())) {
                 p.displayClientMessage(msg, true);
             }
-        }
-        if (KingConfig.DEBUG_LOGGING.get()) {
-            AerwhaleKingPlus.LOGGER.info("[AerwhaleKingPlus] king {} starts {} (stage {}, roar {})", this.king.getId(), this.skillType, brain.stage, this.roarCast);
         }
         this.skill.start();
     }
@@ -145,9 +146,6 @@ public class KingSkillGoal extends Goal {
     public void stop() {
         if (this.skill != null) {
             this.skill.stop();
-        }
-        if (KingConfig.DEBUG_LOGGING.get() && this.skillType != null) {
-            AerwhaleKingPlus.LOGGER.info("[AerwhaleKingPlus] king {} ends {} (stunned {})", this.king.getId(), this.skillType, this.king.isStunned());
         }
         KingBrain brain = this.brain();
         brain.busy = false;
@@ -251,9 +249,6 @@ public class KingSkillGoal extends Goal {
         }
         double exit = -b + Math.sqrt(disc);
         double clipped = Math.max(0.0, Math.min(length, exit));
-        if (clipped < length && KingConfig.DEBUG_LOGGING.get()) {
-            AerwhaleKingPlus.LOGGER.info("[AerwhaleKingPlus] king {} dash clipped {} -> {} (arena radius {})", this.king.getId(), String.format("%.1f", length), String.format("%.1f", clipped), String.format("%.1f", r));
-        }
         return clipped;
     }
 

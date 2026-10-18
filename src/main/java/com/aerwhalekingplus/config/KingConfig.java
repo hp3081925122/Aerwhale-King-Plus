@@ -14,6 +14,8 @@ public final class KingConfig {
     public static final ForgeConfigSpec.DoubleValue MAX_LAUNCH_VELOCITY;
     public static final ForgeConfigSpec.DoubleValue STAGE_TWO_HEALTH;
     public static final ForgeConfigSpec.IntValue ACTION_INTERVAL;
+    public static final ForgeConfigSpec.IntValue CHARGES_PER_SKILL;
+    public static final ForgeConfigSpec.IntValue CHARGES_PER_SKILL_STAGE_TWO;
     public static final ForgeConfigSpec.DoubleValue STAGE_TWO_COOLDOWN_MULTIPLIER;
     public static final ForgeConfigSpec.DoubleValue COMBAT_RANGE;
     public static final ForgeConfigSpec.BooleanValue STAGE_ROAR;
@@ -21,7 +23,6 @@ public final class KingConfig {
     public static final ForgeConfigSpec.BooleanValue PROJECTILE_IMMUNE;
     public static final ForgeConfigSpec.BooleanValue DAMAGE_CAP;
     public static final ForgeConfigSpec.BooleanValue ANNOUNCE_SKILLS;
-    public static final ForgeConfigSpec.BooleanValue DEBUG_LOGGING;
 
     public static final SkillConfig WHALE_SONG;
     public static final ForgeConfigSpec.IntValue WHALE_SONG_RINGS;
@@ -47,6 +48,24 @@ public final class KingConfig {
     public static final ForgeConfigSpec.DoubleValue STORM_VORTEX_SHOT_MULTIPLIER;
     public static final ForgeConfigSpec.IntValue STORM_VORTEX_SHOT_GAP;
 
+    public static final SkillConfig WHALE_DIVE;
+    public static final ForgeConfigSpec.IntValue WHALE_DIVE_COUNT;
+    public static final ForgeConfigSpec.IntValue WHALE_DIVE_WARN;
+    public static final ForgeConfigSpec.IntValue WHALE_DIVE_DAZE;
+    public static final ForgeConfigSpec.IntValue WHALE_DIVE_DOWNED;
+
+    public static final SkillConfig CUMULUS_PILLARS;
+    public static final ForgeConfigSpec.IntValue CUMULUS_PILLARS_COUNT;
+    public static final ForgeConfigSpec.IntValue CUMULUS_PILLARS_LIFETIME;
+    public static final ForgeConfigSpec.IntValue CUMULUS_PILLARS_SHOT_GAP;
+    public static final ForgeConfigSpec.IntValue CUMULUS_PILLARS_STUN;
+
+    public static final SkillConfig TIDAL_REBOUND;
+    public static final ForgeConfigSpec.IntValue TIDAL_REBOUND_BOUNCES;
+    public static final ForgeConfigSpec.DoubleValue TIDAL_REBOUND_SPEED;
+    public static final ForgeConfigSpec.IntValue TIDAL_REBOUND_WARN;
+    public static final ForgeConfigSpec.IntValue TIDAL_REBOUND_DOWNED;
+
     public static final SkillConfig FOG_AMBUSH;
     public static final ForgeConfigSpec.IntValue FOG_AMBUSH_STRIKES;
     public static final ForgeConfigSpec.IntValue FOG_AMBUSH_WARN;
@@ -69,6 +88,8 @@ public final class KingConfig {
         MAX_LAUNCH_VELOCITY = b.comment("本模组击退产生的最大向上速度").defineInRange("maxLaunchVelocity", 0.9, 0.0, 10.0);
         STAGE_TWO_HEALTH = b.comment("进入第二阶段的血量百分比").defineInRange("stageTwoHealth", 0.5, 0.0, 1.0);
         ACTION_INTERVAL = b.comment("两次强化技能之间的最短间隔（tick），间隔期间执行原版冲撞、云弹、喷雾").defineInRange("actionInterval", 90, 0, 10000);
+        CHARGES_PER_SKILL = b.comment("第一阶段每释放一次强化技能前，需要先完成的原版冲撞次数（冲撞撞中或扑空砸地都算完成），保证冲撞→引导扑空→眩晕输出的节奏").defineInRange("chargesPerSkill", 2, 0, 20);
+        CHARGES_PER_SKILL_STAGE_TWO = b.comment("第二阶段每释放一次强化技能前需要完成的原版冲撞次数").defineInRange("chargesPerSkillStageTwo", 1, 0, 20);
         STAGE_TWO_COOLDOWN_MULTIPLIER = b.comment("第二阶段冷却与间隔倍率").defineInRange("stageTwoCooldownMultiplier", 0.75, 0.05, 10.0);
         COMBAT_RANGE = b.comment("技能索敌范围").defineInRange("combatRange", 40.0, 8.0, 256.0);
         STAGE_ROAR = b.comment("进入第二阶段时是否立刻释放三重鲸歌震波").define("stageRoar", true);
@@ -76,7 +97,6 @@ public final class KingConfig {
         DAMAGE_CAP = b.comment("是否保留原版限伤：未眩晕时伤害 ×0.3 且单次最多 5 点，眩晕时单次最多 18 点；关闭后受到完整伤害").define("damageCap", false);
         PROJECTILE_IMMUNE = b.comment("是否保留原版的弹射物免疫；关闭后弹射物可以伤害帝王云鲸（仍受原版伤害上限限制）").define("projectileImmune", false);
         ANNOUNCE_SKILLS = b.comment("释放强化技能时在 Boss 房内玩家的动作栏显示技能名").define("announceSkills", false);
-        DEBUG_LOGGING = b.comment("输出调试日志").define("debugLogging", false);
         b.pop();
 
         b.comment("鲸歌震波：仰头长鸣，以身下为中心扩散数道贴地冲击环，跳起可躲避").push("whaleSong");
@@ -108,6 +128,30 @@ public final class KingConfig {
         STORM_VORTEX_PULL = b.comment("吸引强度（每 tick 速度增量，受击退抗性影响）").defineInRange("pull", 0.03, 0.0, 1.0);
         STORM_VORTEX_SHOT_MULTIPLIER = b.comment("抛射云弹的伤害倍率").defineInRange("shotDamageMultiplier", 0.6, 0.0, 1000.0);
         STORM_VORTEX_SHOT_GAP = b.comment("抛射云弹间隔（tick），第二阶段 ×0.7").defineInRange("shotGap", 14, 2, 200);
+        b.pop();
+
+        b.comment("鲸落俯冲：升上高空后，依次在目标脚下画预警圈并俯冲砸下；撞中玩家会弹回高空继续下一次，扑空砸地会短暂发晕，最后一次扑空直接力竭眩晕。举盾格挡同样能撞晕").push("whaleDive");
+        WHALE_DIVE = new SkillConfig(b, 320, 1.0, 10, 1);
+        WHALE_DIVE_COUNT = b.comment("俯冲次数，第二阶段 +1").defineInRange("dives", 3, 1, 8);
+        WHALE_DIVE_WARN = b.comment("每次俯冲前的预警时间（tick），第二阶段 ×0.75").defineInRange("warnTicks", 22, 5, 200);
+        WHALE_DIVE_DAZE = b.comment("中途扑空砸地后的发晕时间（tick），期间停在地面").defineInRange("dazeTicks", 30, 0, 200);
+        WHALE_DIVE_DOWNED = b.comment("最后一次扑空后的眩晕时间（tick，原版撞地眩晕为 60）").defineInRange("downedTicks", 60, 0, 600);
+        b.pop();
+
+        b.comment("积云石柱：在场地中召唤云柱，云柱定时向附近玩家抛射云弹；原版冲撞的冲刺穿过云柱时云柱碎裂，云鲸被撞晕。damageMultiplier 为云弹伤害倍率").push("cumulusPillars");
+        CUMULUS_PILLARS = new SkillConfig(b, 640, 0.5, 7, 1);
+        CUMULUS_PILLARS_COUNT = b.comment("云柱数量").defineInRange("count", 3, 1, 8);
+        CUMULUS_PILLARS_LIFETIME = b.comment("云柱持续时间（tick）").defineInRange("lifetime", 320, 40, 6000);
+        CUMULUS_PILLARS_SHOT_GAP = b.comment("每根云柱的射击间隔（tick），第二阶段 ×0.75").defineInRange("shotGap", 60, 10, 1200);
+        CUMULUS_PILLARS_STUN = b.comment("冲撞撞上云柱后的眩晕时间（tick）").defineInRange("stunTicks", 80, 0, 600);
+        b.pop();
+
+        b.comment("狂澜回旋：贴地横冲到竞技场边缘撞墙反弹，反弹方向偏向目标；每次撞墙产生冲击波，最后一次撞墙后自己撞晕。举盾格挡同样能撞晕").push("tidalRebound");
+        TIDAL_REBOUND = new SkillConfig(b, 360, 1.0, 9, 1);
+        TIDAL_REBOUND_BOUNCES = b.comment("撞墙次数（最后一次撞墙后眩晕），第二阶段 +1").defineInRange("bounces", 3, 1, 8);
+        TIDAL_REBOUND_SPEED = b.comment("横冲速度（格/tick）").defineInRange("speed", 1.5, 0.3, 5.0);
+        TIDAL_REBOUND_WARN = b.comment("首次横冲前的预警时间（tick），之后每次反弹预警减半").defineInRange("warnTicks", 24, 5, 200);
+        TIDAL_REBOUND_DOWNED = b.comment("最后一次撞墙后的眩晕时间（tick）").defineInRange("downedTicks", 70, 0, 600);
         b.pop();
 
         b.comment("雾隐突袭：喷出浓雾隐去身形，绕到目标身后，从雾中冲出突袭，冲出前目标脚下出现预警").push("fogAmbush");

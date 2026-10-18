@@ -1,6 +1,5 @@
 package com.aerwhalekingplus.ai.skill;
 
-import com.aerwhalekingplus.AerwhaleKingPlus;
 import com.aerwhalekingplus.ai.KingCombat;
 import com.aerwhalekingplus.ai.KingHazards;
 import com.aerwhalekingplus.ai.KingSkillGoal;
@@ -42,9 +41,6 @@ public class GeyserSkill extends KingSkill {
         }
         Vec3 here = this.g.clampToArena(this.g.pos(), 5.0);
         this.spot = new Vec3(here.x, Math.max(this.g.ground(here), this.g.floorCenter().y) + 10.0, here.z);
-        if (KingConfig.DEBUG_LOGGING.get()) {
-            AerwhaleKingPlus.LOGGER.info("[AerwhaleKingPlus] geyser hover: scanned ground {}, floor {}, spot y {}", String.format("%.1f", this.g.ground(here)), String.format("%.1f", this.g.floorCenter().y), String.format("%.1f", this.spot.y));
-        }
         this.g.sound(LCSounds.ENTITY_AERWHALE_KING_SPOUT_FOG, 3.0F, 1.4F);
     }
 

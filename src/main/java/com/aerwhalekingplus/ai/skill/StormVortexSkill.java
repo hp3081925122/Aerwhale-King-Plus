@@ -23,7 +23,7 @@ public class StormVortexSkill extends KingSkill {
     private static final int FORM = 20;
     private static final double ORBIT = 11.0;
     private static final double ORBIT_HEIGHT = 8.0;
-    private static final int LOB_TICKS = 26;
+    static final int LOB_TICKS = 26;
 
     private Vec3 center = Vec3.ZERO;
     private double angle;
@@ -201,7 +201,7 @@ public class StormVortexSkill extends KingSkill {
         }
     }
 
-    private static final class Lob implements KingHazards.Hazard {
+    static final class Lob implements KingHazards.Hazard {
         private static final double ARC = 6.0;
         private static final float BLAST = 2.4F;
         private final AerwhaleKingEntity owner;

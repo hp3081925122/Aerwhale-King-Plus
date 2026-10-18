@@ -104,9 +104,6 @@ public class AerwhaleKingPlus {
             AABB bounds = new AABB(base).inflate(r, 18.0, r).move(0.0, 17.0, 0.0);
             king.setDungeon(new BossRoomTracker<>(king, Vec3.atBottomCenterOf(base), bounds, new ArrayList<>()));
             king.getPersistentData().putBoolean(VIRTUAL_TAG, true);
-            if (KingConfig.DEBUG_LOGGING.get()) {
-                LOGGER.info("[AerwhaleKingPlus] king {} created virtual arena at {} radius {}", king.getId(), base, r);
-            }
         }
         boolean present = king.goalSelector.getAvailableGoals().stream().anyMatch(w -> w.getGoal() instanceof KingSkillGoal);
         if (!present) {
@@ -156,9 +153,6 @@ public class AerwhaleKingPlus {
             if (d > KingSkillGoal.arenaRadius(king) + 0.5) {
                 Vec3 vel = king.getDeltaMovement();
                 king.setDeltaMovement(dx / d * 0.35, Math.max(vel.y, 0.25), dz / d * 0.35);
-                if (KingConfig.DEBUG_LOGGING.get() && king.tickCount % 20 == 0) {
-                    LOGGER.info("[AerwhaleKingPlus] king {} outside arena ({} > {}), pulling back", king.getId(), String.format("%.1f", d), String.format("%.1f", KingSkillGoal.arenaRadius(king)));
-                }
             }
         }
         if (king.isBossFight() && king.getDungeon() != null && !king.isStunned() && !brain.busy) {
@@ -167,9 +161,6 @@ public class AerwhaleKingPlus {
                 brain.phaseTicks = Math.max(brain.phaseTicks, 40);
                 Vec3 vel = king.getDeltaMovement();
                 king.setDeltaMovement(vel.x, Math.max(vel.y, 0.4), vel.z);
-                if (KingConfig.DEBUG_LOGGING.get() && king.tickCount % 10 == 0) {
-                    LOGGER.info("[AerwhaleKingPlus] king {} below floor (y {} < {}), shooting {}, dashing {}, fog {}, lifting", king.getId(), String.format("%.2f", king.getY()), String.format("%.2f", floor), king.isShooting(), king.hasTargetPos(), king.getFogTime());
-                }
             }
         }
         if (KingConfig.ORIGINAL_FX.get()) {
@@ -187,9 +178,6 @@ public class AerwhaleKingPlus {
         level.playSound(null, king.getX(), king.getY(), king.getZ(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.7F, 2.0F);
         Vec3 o = KingSkillGoal.floorCenter(king);
         KingFx.ripple(level, o.add(0, 0.1, 0), (float) (double) KingConfig.ARENA_RADIUS.get(), 2.0F, 30, FxType.GOLD);
-        if (KingConfig.DEBUG_LOGGING.get()) {
-            LOGGER.info("[AerwhaleKingPlus] king {} woke up in virtual arena, target {}", king.getId(), king.getTarget());
-        }
     }
 
     private void originalFx(ServerLevel level, AerwhaleKingEntity king, KingBrain brain) {

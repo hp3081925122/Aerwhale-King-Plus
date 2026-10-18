@@ -22,6 +22,8 @@ public final class KingBrain {
     public boolean wasDashing;
     public int stunTicks;
     public int phaseTicks;
+    public int chargesDone;
+    public boolean chargeDashing;
 
     private KingBrain(AerwhaleKingEntity king) {
         this.stage = stageOf(king);
@@ -49,8 +51,21 @@ public final class KingBrain {
         }
         if (!king.isBossFight()) {
             this.pendingRoar = false;
+            this.chargesDone = 0;
         }
+        boolean dashing = king.hasTargetPos() && !this.busy;
+        if (this.chargeDashing && !dashing) {
+            this.chargesDone++;
+        }
+        this.chargeDashing = dashing;
         this.stage = now;
+    }
+
+    public int chargesNeeded() {
+        if (this.stage >= 2) {
+            return KingConfig.CHARGES_PER_SKILL_STAGE_TWO.get();
+        }
+        return KingConfig.CHARGES_PER_SKILL.get();
     }
 
     public double cooldownMultiplier() {
