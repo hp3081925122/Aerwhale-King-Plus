@@ -161,6 +161,17 @@ public class AerwhaleKingPlus {
                 }
             }
         }
+        if (king.isBossFight() && king.getDungeon() != null && !king.isStunned() && !brain.busy) {
+            double floor = KingSkillGoal.floorCenter(king).y;
+            if (king.getY() < floor - 0.2) {
+                brain.phaseTicks = Math.max(brain.phaseTicks, 40);
+                Vec3 vel = king.getDeltaMovement();
+                king.setDeltaMovement(vel.x, Math.max(vel.y, 0.4), vel.z);
+                if (KingConfig.DEBUG_LOGGING.get() && king.tickCount % 10 == 0) {
+                    LOGGER.info("[AerwhaleKingPlus] king {} below floor (y {} < {}), shooting {}, dashing {}, fog {}, lifting", king.getId(), String.format("%.2f", king.getY()), String.format("%.2f", floor), king.isShooting(), king.hasTargetPos(), king.getFogTime());
+                }
+            }
+        }
         if (KingConfig.ORIGINAL_FX.get()) {
             this.originalFx(level, king, brain);
         }

@@ -20,6 +20,7 @@ public final class KingConfig {
     public static final ForgeConfigSpec.BooleanValue ORIGINAL_FX;
     public static final ForgeConfigSpec.BooleanValue PROJECTILE_IMMUNE;
     public static final ForgeConfigSpec.BooleanValue DAMAGE_CAP;
+    public static final ForgeConfigSpec.BooleanValue ANNOUNCE_SKILLS;
     public static final ForgeConfigSpec.BooleanValue DEBUG_LOGGING;
 
     public static final SkillConfig WHALE_SONG;
@@ -74,6 +75,7 @@ public final class KingConfig {
         ORIGINAL_FX = b.comment("为原版冲撞、云弹、喷雾、撞地眩晕追加预警与特效").define("originalFx", true);
         DAMAGE_CAP = b.comment("是否保留原版限伤：未眩晕时伤害 ×0.3 且单次最多 5 点，眩晕时单次最多 18 点；关闭后受到完整伤害").define("damageCap", false);
         PROJECTILE_IMMUNE = b.comment("是否保留原版的弹射物免疫；关闭后弹射物可以伤害帝王云鲸（仍受原版伤害上限限制）").define("projectileImmune", false);
+        ANNOUNCE_SKILLS = b.comment("释放强化技能时在 Boss 房内玩家的动作栏显示技能名").define("announceSkills", false);
         DEBUG_LOGGING = b.comment("输出调试日志").define("debugLogging", false);
         b.pop();
 

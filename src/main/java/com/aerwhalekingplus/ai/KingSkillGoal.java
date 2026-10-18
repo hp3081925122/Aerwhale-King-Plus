@@ -6,12 +6,14 @@ import com.aerwhalekingplus.config.KingConfig;
 import com.aerwhalekingplus.mixin.ChargeGoalAccessor;
 import com.legacy.lost_aether.entity.AerwhaleKingEntity;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -115,6 +117,12 @@ public class KingSkillGoal extends Goal {
         this.lockedTarget = this.king.getTarget();
         this.king.setPosTargetted(false);
         this.skill = this.skillType.create(this);
+        if (KingConfig.ANNOUNCE_SKILLS.get() && this.king.getDungeon() != null) {
+            Component msg = Component.literal("§b帝王云鲸 §f释放 §e" + this.skillType.displayName);
+            for (Player p : this.level().getEntitiesOfClass(Player.class, this.king.getDungeon().roomBounds())) {
+                p.displayClientMessage(msg, true);
+            }
+        }
         if (KingConfig.DEBUG_LOGGING.get()) {
             AerwhaleKingPlus.LOGGER.info("[AerwhaleKingPlus] king {} starts {} (stage {}, roar {})", this.king.getId(), this.skillType, brain.stage, this.roarCast);
         }
