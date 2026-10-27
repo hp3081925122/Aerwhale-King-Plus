@@ -49,6 +49,7 @@ public class AerwhaleKingPlus {
     public static final String MOD_ID = "aerwhalekingplus";
     public static final Logger LOGGER = LogUtils.getLogger();
     public static final String VIRTUAL_TAG = "aerwhalekingplus_virtual";
+    public static final String STATS_TAG = "aerwhalekingplus_stats_applied";
     private static final String GOAL_PREFIX = AerwhaleKingEntity.class.getName() + "$";
 
     public AerwhaleKingPlus() {
@@ -122,6 +123,10 @@ public class AerwhaleKingPlus {
             }
             king.goalSelector.addGoal(1, new KingSkillGoal(king));
         }
+        if (king.getPersistentData().getBoolean(STATS_TAG)) {
+            return;
+        }
+        king.getPersistentData().putBoolean(STATS_TAG, true);
         AttributeInstance health = king.getAttribute(Attributes.MAX_HEALTH);
         if (health != null) {
             float oldMax = king.getMaxHealth();
